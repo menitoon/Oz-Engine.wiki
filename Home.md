@@ -13,4 +13,4 @@ and then try to make a [Conect-4](https://github.com/menitoon/Oz-Engine/wiki#mak
 
 
 
- __feel free to make your own games with it and send them to me, I will be glad to play them, and if they're good I'l put it in the teaser trailer of the Engine__
+ __Once you did that, feel free to make your own games with it and send them to me, I will be glad to play them, and if they're good I'l put it in the teaser trailer of the Engine__
