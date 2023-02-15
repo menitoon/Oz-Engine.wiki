@@ -1,4 +1,4 @@
-## How to use it 🤔
+## How to use it 
 
 ```diff 
 - ⚠️ NOTE :  before reading this remind yourself that: 
@@ -6,7 +6,7 @@
 - Also The pip package might not be updated yet since it's managed by @Splatcraft2404.
 ```
 
-### Creating the canvas ⬜
+### Creating the canvas 
 
 Start by instancing a canvas like so: 
 ```python 
@@ -29,7 +29,7 @@ print(camera.render())
 ```
 You should see a square filled with "#"
 
-## Adding Sprites 🍄
+## Adding Sprites 
 
 It's cool and all but a little boring to have just an empty canvas.
 Let's add a sprite:
@@ -41,7 +41,7 @@ sprite = oz.Sprite(canvas , "S" , [3 , 3] , "first_sprite" )
 ```
 feel free to add multiples sprites :) !
 
-## Moving functions 🏃
+## Moving functions 
 
 If you wanted to move them then simply do that:
 ```python
@@ -67,10 +67,10 @@ sprite.change_postion(1 , -1)
 
 ```
 
-## Useful sprite methods 🎓
+## Useful sprite methods 
 
 There are a few important function for sprites that needs to be known.
-For example if you want to delete 💣 an object 
+For example if you want to delete  an object 
 ```python
 albert_the_sprite.destroy()
 ```
@@ -80,7 +80,7 @@ or to rename it
 albert_the_sprite.rename("albert")
 ```
 
-but also to handle collisions 💥
+but also to handle collisions 
 ```python
 albert_the_sprite.get_colliding_objects()
 ```
@@ -116,7 +116,7 @@ Please note that you will need to execute this method throught the canvas that i
 
 "group" is an optional argument of the object "Sprite" that can be used to call a method to each sprite that belong to this group or check collisions between groups.
 
-### Collision with groups 💥
+### Collision with groups 
 
 First things first you need to actually define the group that the sprite belongs to:
 ```python
@@ -142,7 +142,7 @@ else:
 the method "get_colliding_groups()" returns a list that contains every groups that collides with the sprite
 that executes the method.
 
-## Calling groups 📢
+## Calling groups 
 
 Let's imagine that we are making a game where if a button is pressed all the doors should open
 well it would simple just to use the method "call_group()".
