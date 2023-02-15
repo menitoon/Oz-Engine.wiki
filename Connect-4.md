@@ -5,7 +5,7 @@ Power-4 is a classic game that can be easily made with __**Oz-Engine**__
 
 ![](https://thumbs.gfycat.com/ScientificTatteredCardinal-size_restricted.gif)
 
-_(Snake 🐍 is also possible if you possess a microbit card, go [here](https://github.com/menitoon/Oz-Engine-Microbit-version) if you are interested._) 
+_(Snake is also possible if you possess a microbit card, go [here](https://github.com/menitoon/Oz-Engine-Microbit-version) if you are interested._) 
 
 
 ## Explaining How the **Gameloop** is structured
@@ -70,7 +70,7 @@ def game():
 ````
 ```coin_level``` is a list with every high of every **column** the lower that high is the higher the coins are.
 
-## Creating the **Coin** class 🟡
+## Creating the **Coin** class 
 
 To be able to have more control over our sprites we will create the **Coin** class
 
@@ -290,11 +290,11 @@ def check_aligned():
 ```
 
 
-## Executing the **game** 🕹️
+## Executing the **game** 
 
 Just execute the ```game()``` function at the end of your script, save it and close it.
 Now just double click on the ``main.py`` file to run it.
 
-And we have a working Connect-4 game 😊.
+And we have a working Connect-4 game.
 
 _if you have any issue you can find the full code [here](https://github.com/menitoon/Connect-4-with-Oz-Engine)
