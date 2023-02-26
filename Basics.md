@@ -73,7 +73,7 @@ sprite.change_postion(1 , -1)
 There are a few important function for sprites that needs to be known.
 For example if you want to delete  an object 
 ```python
-albert_the_sprite.destroy()
+albert_the_sprite.kill()
 ```
 
 or to rename it
@@ -203,5 +203,38 @@ print(canvas.sprite_position_dict.values()) #prints all positions multiplied by 
 
 giving multiple arguments is possible.
 
+# Structures
 
+Structure are **images** made of multiple characters
+```
+            .-"""-.
+           '       \
+          |,.  ,-.  |
+          |()L( ()| |
+          |,'  `".| |
+          |.___.',| `
+         .j `--"' `  `.
+        / '        '   \
+       / /          `   `.
+      / /            `    .
+     / /              l   |
+    . ,               |   |
+    ,"`.             .|   |
+ _.'   ``.   o     | `..-'l
+|       `.`,        |      `.
+|         `.    __.j         )
+|__        |--""___|      ,-'
+   `"--...,+""""   `._,.-' 
+```
+
+To make a custom structure simply make your image inside a **.txt file**
+```python
+
+canvas = oz.Canvas("#")
+camera = oz.Camera(canvas, {"x" : 30, "y" : 20}, {"x" : 0, "y" : 0}, "camera")
+TUX_THE_PENGUIN = open("tux_the_penguin.txt") 
+tux_the_penguin_structure = oz.Structure(canvas, TUX_THE_PENGUIN, {"x" : 0, "y" : 0}, "tux_the_penguin" , is_space_empty=False)
+```
+
+"**is_space_empty**" is an optionnal argument that is used to tell wether spaces are counted as characters of not, in this case we do consider them as characters
 
