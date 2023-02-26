@@ -15,7 +15,8 @@ canvas = oz.Canvas("#")
 ```
 and then instancing a camera so that we can render the scene.
 ```python
-camera = oz.Camera(canvas , [10 , 10] , [0 , 0] , "camera")
+camera = oz.Camera(canvas , 
+{"x" : 10 ,"y" : 10} , {"x" : 0 ,"y" : 0} , "camera")
 #First argument is the canvas that it belongs to.
 #Second argument is the size of the camera.
 #Thid argument is the position of the camera.
@@ -34,7 +35,7 @@ You should see a square filled with "#"
 It's cool and all but a little boring to have just an empty canvas.
 Let's add a sprite:
 ```python
-sprite = oz.Sprite(canvas , "S" , [3 , 3] , "first_sprite" ) 
+sprite = oz.Sprite(canvas , "S" , {"x" : 3 , "y" :3} , "first_sprite" ) 
 # "canvas" is the canvas that is associated with the sprite in question
 # "S" is character that the sprite will be represented with.
 # and "first_sprite" is the name of the sprite
@@ -92,9 +93,9 @@ we can check collision like so:
 
 canvas = oz.Canvas("#")
 
-albert_the_sprite = oz.Sprite(canvas , "a" , [0 , 0] , "albert")
-robert_the_sprite = oz.Sprite(canvas , "r" , [0 , 0] , "robert")
-billy_the_sprite = oz.Sprite(canvas, "b" , [2 , 0] , "billy")
+albert_the_sprite = oz.Sprite(canvas , "a" , {"x" : 0 , "y" : 0} , "albert")
+robert_the_sprite = oz.Sprite(canvas , "r" , {"x" : 0 , "y" : 0} , "robert")
+billy_the_sprite = oz.Sprite(canvas, "b" , {"x" : 2 , "y" : 0} , "billy")
 
 if "robert" in albert_the_sprite.get_colliding_objects():
   
@@ -108,7 +109,7 @@ else:
 
 Now if we wanted to execute a method to robert with could use the "get_sprite()"
 ``` python
-canvas.get_sprite("robert").set_position([2 , 0])
+canvas.get_sprite("robert").set_position({"x" : 0 , "y" : 0})
 ```
 Please note that you will need to execute this method throught the canvas that is associated with the sprite.
 
@@ -120,10 +121,10 @@ Please note that you will need to execute this method throught the canvas that i
 
 First things first you need to actually define the group that the sprite belongs to:
 ```python
-snake_the_sprite = oz.Sprite(canvas , "s" , [0 , 0] , "albert" , "animal")
-cat_the_sprite = oz.Sprite(canvas , "c" , [0 , 0] , "robert" , "animal")
+snake_the_sprite = oz.Sprite(canvas , "s" , {"x" : 0 , "y" : 0} , "snake" , "animal")
+cat_the_sprite = oz.Sprite(canvas , "c" , {"x" : 0 , "y" : 0} , "cat" , "animal")
 
-apple_the_sprite = oz.Sprite(canvas , "a" , [0 , 0] , "robert" , "fruit")
+apple_the_sprite = oz.Sprite(canvas , "a" , [0 , 0] , "apple" , "fruit")
 ```
 
 now we can simply check collision:
@@ -154,48 +155,8 @@ we will do so by creating a New class called you guessed it : "Door"
 
 #inherits from class "Sprite"
 class Door(Sprite):
-  #reusing code from Sprite here:
-  #if you want to know what this is for then go to the "How it works" section.
-  
-  __slots__ = "canvas_owner", "char", "position", "name", "group", "distance", 
-  "on_function_ready"
-
-  def __init__(self,
-               canvas_owner: object,
-               char: str,
-               position: list,
-               name: str,
-               group=None,  
-               ):
-
-    
-    self.char = char
-    self.position = position
-    self.name = name
-    self.canvas_owner = canvas_owner
-    self.group = group
-
-    if name in canvas_owner.sprite_names:
-      # change name if already taken
-      self.name = name + f"@{str(id(self))}"
-
-    # register infos in "canvas_owner" :
-    canvas_owner.sprite_tree.append(self)
-    canvas_owner.sprite_names.append(self.name)
-    canvas_owner.sprite_names_dict[self.name] = self
-    canvas_owner.sprite_position_dict[self] = position
-
-    if not (group in canvas_owner.sprite_group_dict):
-      #if group is new then add to "group_tree" and create new key 
-      #location for "sprite_group_dict".
-      canvas_owner.sprite_group_dict[group] = []
-      canvas_owner.group_tree.append(group)
-
-                 
-    canvas_owner.sprite_group_dict[group].append(self)
-
-
-  #our function to open the door
+  #Custom Sprite Type
+  #That has Custom Methods
   def open_door(self):
     print(f'door : "{self.name}" was opened !' )
 
@@ -204,9 +165,9 @@ and then we can instance the door and call the method
 ```python
 canvas = oz.Canvas("#")
 
-door_one = Door(canvas , "1" , [-4 , 2] , "door_one" , "door")
-door_two = Door(canvas , "2" , [2 , -3] , "door_two" , "door")
-door_three = Door(canvas , "3" , [3 , 7] , "door_three" , "door")
+door_one = Door(canvas , "1" , {"x" : -4 , "y" : 2} , "door_one" , "door")
+door_two = Door(canvas , "2" , {"x" : 2 , "y" : -3} , "door_two" , "door")
+door_three = Door(canvas , "3" , {"x" : 3 , "y" : 7} , "door_three" , "door")
 
 canvas.call_group("door" , "open_door" )
 
@@ -221,24 +182,26 @@ but now let's say we want to give and argument well it's super easy :)
 ```python
 #add method to the door class
 def multiply_x_axis(self , times):
-    self.set_x(self.position[0] * times) #position[0] is the x-axis
+    self.set_x(self.position["x"] * times) 
 ```
 
 then just call the method:
 ```python
 canvas = oz.Canvas("#")
 
-door_one = Door(canvas , "1" , [-4 , 2] , "door_one" , "door")
-door_two = Door(canvas , "2" , [2 , -3] , "door_two" , "door")
-door_three = Door(canvas , "3" , [3 , 7] , "door_three" , "door")
+door_one = Door(canvas , "1" , {"x" : -4 , "y" : 2} , "door_one" , "door")
+door_two = Door(canvas , "2" , {"x" : 2 , "y" : -3} , "door_two" , "door")
+door_three = Door(canvas , "3" , {"x" : 3 , "y" : 7} , "door_three" , "door")
 
 print(canvas.sprite_position_dict.values()) #prints all positions
-#output before call : dict_values([[-4, 2], [2, -3], [3, 7]])
+#output before call : dict_values([ {"x" : -4 , "y" : 2}, {"x" : 2 , "y" : -3}, {"x" : 3 , "y" : 7}])
 
 canvas.call_group("door" , "multiply_x_axis", 2 )
 print(canvas.sprite_position_dict.values()) #prints all positions multiplied by 2
-#output after call : dict_values([[-4, 2], [2, -3], [3, 7]])
+#output after call : dict_values([{"x" : -8 , "y" : 2}, {"x" : 4 , "y" : -3}, {"x" : 6 , "y" : 7}])
 ```
 
 giving multiple arguments is possible.
+
+
 
