@@ -1,5 +1,9 @@
 # How the **Engine** works 
 
+```diff
+! WARNING THIS PART IS OUTDATED AND MUST BE UPDATED !
+```
+
 To start simple imagine we have a board that is filled with "0"
 
 ![](grid_zero.png)
