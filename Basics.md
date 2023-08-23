@@ -3,7 +3,6 @@
 ```diff 
 - ⚠️ NOTE :  before reading this remind yourself that: 
 - Some explanations might be unclear or wrong if so then please report them so it can changed.
-- Also The pip package might not be updated yet since it's managed by @Splatcraft2404.
 ```
 
 ### Creating the canvas 
@@ -60,7 +59,7 @@ sprite.set_x(1)
 sprite.set_y(3)
 
 #set position (x and y)
-sprite.set_position([3 , 5])
+sprite.set_position({"x" : 3 , "y" : 5})
 
 #add to x and y axis
 sprite.change_postion(1 , -1)
@@ -154,7 +153,7 @@ we will do so by creating a New class called you guessed it : "Door"
 ```python
 
 #inherits from class "Sprite"
-class Door(Sprite):
+class Door(oz.Sprite):
   #Custom Sprite Type
   #That has Custom Methods
   def open_door(self):
@@ -204,6 +203,10 @@ print(canvas.sprite_position_dict.values()) #prints all positions multiplied by 
 giving multiple arguments is possible.
 
 # Structures
+```diff
+-Structures are left uncontinued for now and will be reworked in a future update.
+-please don't use them as they most likely unstable.
+```
 
 Structure are **images** made of multiple characters
 ```
