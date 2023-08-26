@@ -114,22 +114,23 @@ Please note that you will need to execute this method throught the canvas that i
 
 ## Groups
 
-"group" is an optional argument of the object "Sprite" that can be used to call a method to each sprite that belong to this group or check collisions between groups.
+"groups" is an optional argument of the object "Sprite" that can be used to call a method to each sprite that belong to this group or check collisions between groups.
+Please note that each sprite can have multiple groups since the argument is a list.
 
 ### Collision with groups 
 
 First things first you need to actually define the group that the sprite belongs to:
 ```python
-snake_the_sprite = oz.Sprite(canvas , "s" , {"x" : 0 , "y" : 0} , "snake" , "animal")
-cat_the_sprite = oz.Sprite(canvas , "c" , {"x" : 0 , "y" : 0} , "cat" , "animal")
+snake_the_sprite = oz.Sprite(canvas , "s" , {"x" : 0 , "y" : 0} , "snake" , ["animal"])
+cat_the_sprite = oz.Sprite(canvas , "c" , {"x" : 0 , "y" : 0} , "cat" , ["animal"])
 
-apple_the_sprite = oz.Sprite(canvas , "a" , [0 , 0] , "apple" , "fruit")
+apple_the_sprite = oz.Sprite(canvas , "a" , [0 , 0] , "apple" , ["fruit"])
 ```
 
 now we can simply check collision:
 ```python
 print(apple_the_sprite.get_colliding_groups())
-#output : ["fruit" , "animal"]
+#output : {"fruit" , "animal"}
 
 
 if "animal" in apple_the_sprite.get_colliding_groups():
@@ -201,43 +202,3 @@ print(canvas.sprite_position_dict.values()) #prints all positions multiplied by 
 ```
 
 giving multiple arguments is possible.
-
-# Structures
-```diff
--Structures are left uncontinued for now and will be reworked in a future update.
--please don't use them as they most likely unstable.
-```
-
-Structure are **images** made of multiple characters
-```
-            .-"""-.
-           '       \
-          |,.  ,-.  |
-          |()L( ()| |
-          |,'  `".| |
-          |.___.',| `
-         .j `--"' `  `.
-        / '        '   \
-       / /          `   `.
-      / /            `    .
-     / /              l   |
-    . ,               |   |
-    ,"`.             .|   |
- _.'   ``.   o     | `..-'l
-|       `.`,        |      `.
-|         `.    __.j         )
-|__        |--""___|      ,-'
-   `"--...,+""""   `._,.-' 
-```
-
-To make a custom structure simply make your image inside a **.txt file**
-```python
-
-canvas = oz.Canvas("#")
-camera = oz.Camera(canvas, {"x" : 30, "y" : 20}, {"x" : 0, "y" : 0}, "camera")
-TUX_THE_PENGUIN = open("tux_the_penguin.txt") 
-tux_the_penguin_structure = oz.Structure(canvas, TUX_THE_PENGUIN, {"x" : 0, "y" : 0}, "tux_the_penguin" , is_space_empty=False)
-```
-
-"**is_space_empty**" is an optionnal argument that is used to tell wether spaces are counted as characters of not, in this case we do consider them as characters
-
