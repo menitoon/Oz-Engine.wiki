@@ -2,7 +2,7 @@
 
 ```diff
 ! WARNING THIS PART IS OUTDATED AND MUST BE UPDATED !
-      ! PLEASE DO NOT READ THE FOLLOWING !
+! PLEASE DO NOT READ THE FOLLOWING !
 ```
 
 To start simple imagine we have a board that is filled with "0"
